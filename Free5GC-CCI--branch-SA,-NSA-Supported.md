@@ -29,7 +29,7 @@ A. Pre-requisite
 
 Required kernel version 5.0.0-23-generic. This request is from the module gtp5g that we has used. Any more details please check here
 
-# Check kernel version
+Check kernel version
 $ uname -r
 5.0.0-23-generic
 Require go language
@@ -131,26 +131,7 @@ Note: For N3IWF needs specific configuration in section B
 Option 2. Run whole core network with command
 
 ./run.sh
-**B. Run N3IWF (Individually)**
 
-To run N3IWF, make sure the machine is equipped with three network interfaces. (one is for connecting AMF, another is for connecting UPF, the other is for IKE daemon)
-
-We need to configure each interface with a suitable IP address.
-
-We have to create an interface for IPSec traffic:
-
-# replace <...> to suitable value
-sudo ip link add ipsec0 type vti local <IKEBindAddress> remote 0.0.0.0 key <IPSecInterfaceMark>
-Assign an address to this interface, then bring it up:
-
-# replace <...> to suitable value
-sudo ip address add <IPSecInterfaceAddress/CIDRPrefix> dev ipsec0
-sudo ip link set dev ipsec0 up
-Run N3IWF (root privilege is required):
-
-cd $GOPATH/src/free5gc/
-sudo ./bin/n3iwf
-Test
 
 Start Wireshark to capture any interface with pfcp||icmp||gtp filter and run the tests below to simulate the procedures:
 
@@ -185,7 +166,8 @@ i. TestULCL
 
 ./test_ulcl.sh -om 3 TestRegistration
 
-**Components: **
+**Components:**
+
 N3IWF - Non-3GPP Interworking Function in the Mpirical Glossary.
 
 NRF – Network repository function
